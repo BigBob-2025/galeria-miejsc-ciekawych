@@ -10,18 +10,17 @@
     <section id="banner">
         <h2>Galeria miejsc ciekawych</h2>
     </section>
-
     <section id="główny">
-        <img src="lanzarotte.jpg" alt="Galareia">
+        <img id="main" src="lanzarotte.jpg" alt="Galareia">
     </section>
 
     <section id="lewy">
         <h3>Przeglądaj zdjęcia:</h3>
-        <img src="lanzarotte.jpg" alt="lanzarotte">
-        <img src="pekin.jpg" alt="pekin">
-        <img src="serengeti.jpg" alt="serengeti">
-        <img src="wenecja.jpg" alt="wenecja">
-        <img src="tajlandia.jpg" alt="tajlandia">
+        <img id="lanzarotte" src="lanzarotte.jpg" alt="lanzarotte">
+        <img id="pekin" src="pekin.jpg" alt="pekin">
+        <img id="serengeti" src="serengeti.jpg" alt="serengeti">
+        <img id="wenecja" src="wenecja.jpg" alt="wenecja">
+        <img id="tajlandia" src="tajlandia.jpg" alt="tajlandia">
     </section>
 
     <section id="prawy">
@@ -38,12 +37,63 @@
                 <td>1</td>
             </tr>
         </table>
-        <p>Polub nas <img src="icon-off.png"></p>
+        <p>Polub nas <img class="polub" src="icon-off.png"></p>
         <a href="https://pixabay.com" target="_blank">Odkryj więcej zdjęć</a>
     </section>
 
     <section id="stopka">
         <p>Autor: 00000000</p>
     </section>
+
+    <script>
+        const lanzarotte = document.getElementById("lanzarotte");
+        const pekin = document.getElementById("pekin");
+        const serengeti = document.getElementById("serengeti");
+        const wenecja = document.getElementById("wenecja");
+        const tajlandia = document.getElementById("tajlandia");
+        const main = document.getElementById("main");
+        const imgs = document.querySelectorAll("#lewy img");
+        console.log(imgs);
+
+        imgs.forEach(function(element){
+            console.log(element);
+            element.addEventListener("click", function(){
+                main.src=element.src;
+            })
+        })
+
+        const polub = document.querySelector(".polub");
+
+        const polub2 = localStorage.getItem("polub");
+        
+        if (polub2 == 1){
+             polub.classList.add("polub1");
+        }
+
+        polub.addEventListener("click", () => {
+            polub.classList.add("polub1");
+            localStorage.setItem('polub',1);
+        });
+
+        /*lanzarotte.addEventListener("click", () => {
+            main.src = lanzarotte.src;
+        });
+
+         pekin.addEventListener("click", () => {
+            main.src = pekin.src;
+        });
+
+         serengeti.addEventListener("click", () => {
+            main.src = serengeti.src;
+        });
+
+         wenecja.addEventListener("click", () => {
+            main.src = wenecja.src;
+        });
+
+         tajlandia.addEventListener("click", () => {
+            main.src = tajlandia.src;
+        });*/
+    </script>
 </body>
 </html>
